@@ -24,9 +24,10 @@ place at the end of bin/check, so one command still answers "is it green?".
 
 ## Project tests
 
-None yet. ESLint and Prettier arrive with Status 2, tests in CI with Status 4
-(docs/product-spec.md, section 13). When they exist, add them at the end of
-bin/check.
+bin/check runs `yarn build` in the container, so the container must be
+running (docker compose up -d). No lint or tests yet: ESLint and Prettier
+arrive with Status 2, tests in CI with Status 4 (docs/product-spec.md,
+section 13). When they exist, add them at the end of bin/check.
 
 Until then, check by hand in the browser (see docs/dev-environment.md):
 

@@ -131,6 +131,13 @@ done
 #     fail "lint or tests"
 #   fi
 
+echo "Project"
+if docker compose exec -T app yarn build; then
+  ok "build"
+else
+  fail "build (is the container running? docker compose up -d)"
+fi
+
 # --- Result -------------------------------------------------------------------
 echo
 if [ "$problems" -gt 0 ]; then

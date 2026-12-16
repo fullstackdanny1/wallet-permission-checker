@@ -15,6 +15,7 @@ pull request or making a release.
 
 Every push to main is a release. A GitHub Actions workflow runs `yarn build`
 and publishes dist/ to GitHub Pages (docs/decisions.md, 2026-12-16). The
-workflow does not exist yet; see docs/state.md.
+workflow is .github/workflows/deploy-pages.yml; follow a run in the Actions
+tab. Live address: https://fullstackdanny1.github.io/wallet-permission-checker/
 
 Course deadlines (Status 1 to 4) are in docs/product-spec.md, section 13.
