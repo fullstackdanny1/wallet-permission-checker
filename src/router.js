@@ -1,9 +1,9 @@
 import { createRouter, createWebHashHistory } from "vue-router"
-import HomeView from "./views/HomeView.vue"
+import CheckWalletView from "./views/CheckWalletView.vue"
 
 const router = createRouter({
   history: createWebHashHistory(),
-  routes: [{ path: "/", component: HomeView }],
+  routes: [{ path: "/", component: CheckWalletView }],
 })
 
 export default router

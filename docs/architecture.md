@@ -17,8 +17,9 @@ and 13).
   docs/product-spec.md, section 13.1.
 - `src/data/sampleData.js`: the made-up wallets, permissions, spenders and
   reports.
-- The risk level of a permission is computed in the browser from the sample
-  facts, with the rules in product-spec section 5.
+- `src/levels.js`: plain functions, no Vue. They compute the risk level and
+  the reasons of a permission from the sample facts, with the rules in
+  product-spec section 5, and fill the explanation templates of section 4.
 
 ## How they connect
 
