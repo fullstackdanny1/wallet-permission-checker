@@ -1,8 +1,11 @@
 <script setup>
 import AppHeader from "./components/AppHeader.vue"
 
-// One link per built screen; screens 2 and 3 add theirs.
-const links = [{ to: "/", label: "Verifică" }]
+const links = [
+  { to: "/", label: "Verifică" },
+  { to: "/reports", label: "Rapoartele mele" },
+  { to: "/review", label: "Evaluare" },
+]
 </script>
 
 <template>
