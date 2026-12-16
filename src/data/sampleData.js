@@ -55,3 +55,49 @@ export const wallets = [
     permissions: [],
   },
 ]
+
+// Screen 2: the sample member's own reports. Empty this list to see
+// "Nu ai trimis niciun raport."
+export const myReports = [
+  {
+    id: "r1",
+    address: "0xde30510000000000000000000000000000000001",
+    hash: "0xde30" + "a1".repeat(30),
+    website: "airdrop-dusd.example",
+    description:
+      "Am aprobat un airdrop pe site și a doua zi toți dUSD au plecat spre adresa asta.",
+    status: "Validat",
+  },
+]
+
+// Screen 3: the review queue of the sample admin for Romania. Empty this
+// list to see "Niciun raport de evaluat."
+export const queueReports = [
+  {
+    id: "q1",
+    address: "0xde30570000000000000000000000000000000007",
+    hash: "0xde30" + "b2".repeat(30),
+    website: "schimbdemo-bonus.example",
+    description:
+      "Site-ul arată exact ca SchimbDemo. După aprobare, adresa a mutat toți dGOLD din portofel.",
+    status: "Trimis",
+  },
+  {
+    id: "q2",
+    address: "0xde30580000000000000000000000000000000008",
+    hash: "0xde30" + "c3".repeat(30),
+    website: "",
+    description:
+      "Mi s-a cerut pe chat să aprob un contract pentru un premiu. Tokenurile au dispărut în aceeași oră.",
+    status: "Trimis",
+  },
+  {
+    id: "q3",
+    address: "0xde30590000000000000000000000000000000009",
+    hash: "0xde30" + "d4".repeat(30),
+    website: "mint-gratuit.example",
+    description:
+      "Un mint gratuit de NFT a cerut aprobare nelimitată pentru dUSD. Prietenul meu a pățit la fel.",
+    status: "Trimis",
+  },
+]
