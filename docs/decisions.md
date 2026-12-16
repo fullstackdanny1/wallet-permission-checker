@@ -15,6 +15,15 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-16: Separate build and deploy jobs in the Pages workflow
+Decision: the workflow has a build job that uploads the site and a deploy job
+that starts after it, plus a manual "Run workflow" trigger.
+Why: in the first run, with one job, the deploy step looked for the upload
+half a second after it finished and found nothing. A re-run then failed on
+two artifacts with the same name. It costs a second job, about 20 s per run.
+Rejected: the course's single-job workflow, retried with a new push on each
+failure.
+
 ## 2026-12-16: Deploy to GitHub Pages with GitHub Actions
 Decision: a GitHub Actions workflow runs `yarn build` and publishes dist/ to
 GitHub Pages on every push to main.

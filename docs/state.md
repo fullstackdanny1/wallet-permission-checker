@@ -17,8 +17,6 @@ Update it at the end of a work session. Delete what is finished.
 ## Open questions
 
 - The product's open questions are in docs/product-spec.md, section 16.
-- First deploy: the workflow exists, but GitHub Pages must be turned on
-  (Settings → Pages → Source: GitHub Actions) and the first run must be green.
 
 ## Rejected proposals
 
