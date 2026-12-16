@@ -10,7 +10,7 @@ bin\check.cmd      Windows (cmd or PowerShell)
 ```
 
 Out of the box, bin/check verifies the agent configuration: AGENTS.md has no
-TODO left and stays short, every document in docs/ has its line in AGENTS.md
+placeholder left and stays short, every document in docs/ has its line in AGENTS.md
 and every line points to a file that exists, CLAUDE.md and
 .github/copilot-instructions.md point to AGENTS.md instead of copying it.
 
@@ -24,4 +24,13 @@ place at the end of bin/check, so one command still answers "is it green?".
 
 ## Project tests
 
-TODO: how to run all tests, and how to run a single one.
+None yet. ESLint and Prettier arrive with Status 2, tests in CI with Status 4
+(docs/product-spec.md, section 13). When they exist, add them at the end of
+bin/check.
+
+Until then, check by hand in the browser (see docs/dev-environment.md):
+
+- every behavior line in the spec of the screen you changed;
+- the test cases marked "Status 1" in product-spec section 12;
+- each screen at 375 px and 1280 px wide, and the check screen at 360 px and
+  with the keyboard only.

@@ -7,15 +7,22 @@ Update it at the end of a work session. Delete what is finished.
 
 ## In progress
 
-- TODO: what is being worked on right now, one line each.
+- Status 1, due 17 December 2026 (to be confirmed): the three screens in
+  docs/specs/, with sample data, trimmed for the deadline. The Vite and Vue
+  skeleton exists (HomeView only); no screen is built yet.
+- Mockups of all 12 screens: docs/mockups/screens.excalidraw, a draft to be
+  corrected by the owner.
+- Agent configuration (AGENTS.md, docs/): done, bin/check green.
 
 ## Open questions
 
-- TODO: questions that block or shape the work, with who can answer them.
+- The product's open questions are in docs/product-spec.md, section 16.
+- The GitHub Actions workflow does not exist yet, and GitHub Pages is not
+  turned on. Needed before the Status 1 deadline.
 
 ## Rejected proposals
 
 Things the agent proposed and you refused. Writing them here stops the same
 proposal from coming back in the next session.
 
-- TODO: YYYY-MM-DD: the proposal, and why it was refused.
+- None yet.

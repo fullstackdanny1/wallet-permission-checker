@@ -13,4 +13,8 @@ pull request or making a release.
 
 ## Releases
 
-TODO: how a version is released or deployed, if the project has that step.
+Every push to main is a release. A GitHub Actions workflow runs `yarn build`
+and publishes dist/ to GitHub Pages (docs/decisions.md, 2026-12-16). The
+workflow does not exist yet; see docs/state.md.
+
+Course deadlines (Status 1 to 4) are in docs/product-spec.md, section 13.

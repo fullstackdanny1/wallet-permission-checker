@@ -3,17 +3,39 @@
 How the main parts connect. Read this before adding a module or changing how
 parts talk to each other. Describe the shape, not every file.
 
+This describes Status 1: a front end with sample data and no server. Later
+statuses add an Express API and MySQL (docs/product-spec.md, sections 10, 11
+and 13).
+
 ## Parts
 
-TODO: one line per part: what it is responsible for.
+- `src/App.vue`: the shell. It shows `AppHeader` and the current route.
+- Vue Router with hash history: one route per screen, `/`, `/reports` and
+  `/review`. Hash routing is needed because GitHub Pages serves only files.
+- `src/views/`: one view per screen. A view owns that screen's state.
+- `src/components/`: reusable pieces, listed with their props and events in
+  docs/product-spec.md, section 13.1.
+- `src/data/sampleData.js`: the made-up wallets, permissions, spenders and
+  reports.
+- The risk level of a permission is computed in the browser from the sample
+  facts, with the rules in product-spec section 5.
 
 ## How they connect
 
-TODO: who calls whom, and through what (HTTP, a function call, a queue, a file).
+- Views import the sample data directly. There is no store until Pinia
+  arrives with Status 2.
+- Components receive data through props and report back through events. They
+  never change the data they receive.
+- Nothing is sent over the network. Nothing the user types leaves the browser.
 
 ## Data
 
-TODO: where data lives and who is allowed to change it.
+- The sample data is read-only at runtime. It changes only when the file is
+  edited. Every address in it starts with `0xde30`; never add a real address.
+- What the user adds (a report, a review decision) lives in the view's state
+  and is lost on reload or when they leave the screen. A report sent on
+  `/reports` does not reach `/review` until Status 2.
+- No wallet address goes into the URL, local storage or any log.
 
 ## What does not belong here
 

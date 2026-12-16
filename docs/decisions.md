@@ -15,4 +15,29 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
-TODO: add the first decision here.
+## 2026-12-16: Deploy to GitHub Pages with GitHub Actions
+Decision: a GitHub Actions workflow runs `yarn build` and publishes dist/ to
+GitHub Pages on every push to main.
+Why: main and the public site stay the same without a manual step. It costs
+a workflow file, and Vite needs `base: ""` so asset paths work under the
+repository's subfolder.
+Rejected: pushing a locally built dist/ to a gh-pages branch, because every
+release would need a manual build and push.
+
+## 2026-12-15: Podman fix kept out of Git
+Decision: the Fedora/Podman fix lives in compose.override.yaml, which is in
+.gitignore.
+Why: only the Fedora machine needs it, and it runs the container as root.
+Rejected: changing compose.yaml, which would affect every machine.
+
+## 2026-12-15: Stack fixed by the course
+Decision: Vue 3, Vue Router, Tailwind 4 and Vite 8, with no server in
+semester 1. The full list is in docs/product-spec.md, section 2.
+Why: the course requires it. It replaced the spec's earlier Next.js plan.
+Rejected: Next.js with TypeScript (spec version 0.2).
+
+## 2026-12-15: Hash routing
+Decision: Vue Router uses hash history (`/#/reports`).
+Why: GitHub Pages serves only static files, so a reload on `/reports` would
+give a 404. It costs a `#` in every address.
+Rejected: HTML5 history, which needs a server rewrite rule.
