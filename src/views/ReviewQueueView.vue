@@ -46,30 +46,30 @@ const decide = function (decision) {
 
 <template>
   <h1 class="text-2xl font-bold">Rapoarte de evaluat</h1>
-  <p class="mt-1 text-sm text-gray-600">Administrator: România</p>
+  <p class="mt-1 text-sm text-muted">Administrator: România</p>
 
-  <p v-if="message" class="mt-4 rounded-md border border-gray-300 bg-gray-50 p-4" role="status">
+  <p v-if="message" class="mt-4 rounded-md border border-line bg-surface p-4" role="status">
     <i class="bi bi-check2-circle" aria-hidden="true"></i> {{ message }}
   </p>
 
   <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
-    <article v-if="opened" class="space-y-4 rounded-lg border border-gray-300 bg-white p-5" aria-labelledby="report-title">
+    <article v-if="opened" class="space-y-4 rounded-lg border border-line bg-surface p-5" aria-labelledby="report-title">
       <h2 id="report-title" tabindex="-1" class="text-lg font-semibold">Raport deschis</h2>
       <dl class="space-y-2 text-sm">
         <div>
-          <dt class="text-gray-600">Adresa raportată</dt>
+          <dt class="text-muted">Adresa raportată</dt>
           <dd class="font-mono break-all">{{ opened.address }}</dd>
         </div>
         <div>
-          <dt class="text-gray-600">Hash-ul tranzacției</dt>
+          <dt class="text-muted">Hash-ul tranzacției</dt>
           <dd class="font-mono break-all">{{ opened.hash }}</dd>
         </div>
         <div v-if="opened.website">
-          <dt class="text-gray-600">Site</dt>
+          <dt class="text-muted">Site</dt>
           <dd>{{ opened.website.replaceAll(".", "[.]") }}</dd>
         </div>
         <div>
-          <dt class="text-gray-600">Descriere</dt>
+          <dt class="text-muted">Descriere</dt>
           <dd>{{ opened.description }}</dd>
         </div>
       </dl>
@@ -79,19 +79,19 @@ const decide = function (decision) {
         <ul class="mt-2 space-y-2">
           <CriterionCheck v-for="criterion of criteria" :key="criterion.id" :criterion="criterion" @toggle="toggle" />
         </ul>
-        <p class="mt-2 text-sm text-gray-600">Bifate: {{ ticked }} din 4</p>
+        <p class="mt-2 text-sm text-muted">Bifate: {{ ticked }} din 4</p>
       </fieldset>
 
       <div>
         <label for="reason" class="block font-semibold">Motivul deciziei</label>
-        <textarea id="reason" v-model="reason" rows="3" class="mt-1 w-full rounded-md border border-gray-400 px-3 py-2 text-sm"></textarea>
+        <textarea id="reason" v-model="reason" rows="3" class="mt-1 w-full rounded-md border border-gb-gray px-3 py-2 text-sm"></textarea>
       </div>
 
       <div class="flex flex-wrap gap-3">
         <button
           type="button"
           :disabled="!canValidate"
-          class="rounded-md bg-brand px-5 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600"
+          class="rounded-md bg-brand px-5 py-2 font-semibold text-ground disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted"
           @click="decide('valid')"
         >
           Validează
@@ -99,14 +99,14 @@ const decide = function (decision) {
         <button
           type="button"
           :disabled="!canReject"
-          class="rounded-md border border-gray-500 px-5 py-2 font-semibold disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-500"
+          class="rounded-md border border-gb-gray px-5 py-2 font-semibold disabled:cursor-not-allowed disabled:border-line disabled:text-muted"
           @click="decide('reject')"
         >
           Respinge
         </button>
       </div>
     </article>
-    <p v-else-if="queue.length > 0" class="hidden rounded-lg border border-dashed border-gray-300 p-5 text-gray-600 lg:block">
+    <p v-else-if="queue.length > 0" class="hidden rounded-lg border border-dashed border-line p-5 text-muted lg:block">
       Deschide un raport ca să-l evaluezi.
     </p>
 
@@ -115,7 +115,7 @@ const decide = function (decision) {
       <ul v-if="queue.length > 0" class="mt-2 space-y-3">
         <ReportCard v-for="report of queue" :key="report.id" :report="report" button-text="Deschide" @choose="openReport" />
       </ul>
-      <p v-else class="mt-2 rounded-md border border-gray-300 bg-gray-50 p-4">Niciun raport de evaluat.</p>
+      <p v-else class="mt-2 rounded-md border border-line bg-surface p-4">Niciun raport de evaluat.</p>
     </section>
   </div>
 </template>

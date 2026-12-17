@@ -11,25 +11,25 @@ export const LEVELS = {
     label: "Raportat ca periculos",
     summary: "raportat ca periculos",
     icon: "bi-x-octagon-fill",
-    classes: "border-red-300 bg-red-100 text-red-900",
+    classes: "border-gb-red bg-gb-red/15 text-gb-red",
   },
   high_risk: {
     label: "Risc ridicat",
     summary: "cu risc ridicat",
     icon: "bi-exclamation-triangle-fill",
-    classes: "border-orange-300 bg-orange-100 text-orange-900",
+    classes: "border-gb-orange bg-gb-orange/15 text-gb-orange",
   },
   unknown: {
     label: "Necunoscut",
     summary: "necunoscut",
     icon: "bi-question-circle-fill",
-    classes: "border-gray-300 bg-gray-100 text-gray-900",
+    classes: "border-gb-gray bg-raised text-fg",
   },
   recognized_app: {
     label: "Aplicație recunoscută",
     summary: "aplicație recunoscută",
     icon: "bi-info-circle-fill",
-    classes: "border-blue-300 bg-blue-100 text-blue-900",
+    classes: "border-gb-blue bg-gb-blue/15 text-gb-blue",
   },
 }
 

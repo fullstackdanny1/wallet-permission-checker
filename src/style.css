@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/* Gruvbox dark hard, with the faded aqua #689d6a as the main accent. */
 @theme {
-  --color-brand: #2944c4;
+  --color-ground: #1d2021;
+  --color-surface: #282828;
+  --color-raised: #3c3836;
+  --color-line: #504945;
+  --color-fg: #ebdbb2;
+  --color-muted: #a89984;
+  --color-gb-gray: #928374;
+  --color-brand: #689d6a;
+  --color-gb-aqua: #8ec07c;
+  --color-gb-red: #fb4934;
+  --color-gb-orange: #fe8019;
+  --color-gb-yellow: #fabd2f;
+  --color-gb-blue: #83a598;
+}
+
+html {
+  color-scheme: dark;
+  accent-color: var(--color-brand);
+}
+
+body {
+  background-color: var(--color-ground);
+  color: var(--color-fg);
 }
