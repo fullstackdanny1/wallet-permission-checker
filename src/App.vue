@@ -1,16 +1,30 @@
 <script setup>
+import { computed } from "vue"
+import { useRouter } from "vue-router"
 import AppHeader from "./components/AppHeader.vue"
+import { user, signOut, canOpen } from "./session.js"
 
-const links = [
-  { to: "/", label: "Verifică" },
-  { to: "/reports", label: "Rapoartele mele" },
-  { to: "/review", label: "Evaluare" },
-]
+const router = useRouter()
+
+// Each user sees only the screens their role may open.
+// canOpen reads user, so the links change when someone signs in or out.
+const links = computed(() =>
+  [
+    { to: "/", label: "Verifică" },
+    { to: "/reports", label: "Rapoartele mele", role: "member" },
+    { to: "/review", label: "Evaluare", role: "admin" },
+  ].filter((link) => canOpen(link.role)),
+)
+
+const leave = function () {
+  signOut()
+  router.push("/")
+}
 </script>
 
 <template>
-  <AppHeader :links="links" />
-  <p class="border-b border-yellow-300 bg-yellow-50 px-4 py-2 text-center text-sm text-yellow-900" role="note">
+  <AppHeader :links="links" :user="user" @sign-out="leave" />
+  <p class="border-b border-gb-yellow/40 bg-gb-yellow/10 px-4 py-2 text-center text-sm text-gb-yellow" role="note">
     <i class="bi bi-cone-striped" aria-hidden="true"></i>
     Versiune demo, cu date de exemplu. Nu citește blockchain-ul.
   </p>

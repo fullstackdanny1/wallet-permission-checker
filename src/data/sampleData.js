@@ -101,3 +101,10 @@ export const queueReports = [
     status: "Trimis",
   },
 ]
+
+// Sign-in: demo accounts. There are no passwords here: the password field is
+// never checked, stored or sent anywhere.
+export const accounts = [
+  { email: "ana@demo.example", name: "Ana", role: "member" },
+  { email: "admin@demo.example", name: "Administrator România", role: "admin" },
+]

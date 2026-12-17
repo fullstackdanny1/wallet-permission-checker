@@ -3,6 +3,7 @@ import { ref } from "vue"
 import FormField from "../components/FormField.vue"
 import ReportCard from "../components/ReportCard.vue"
 import { myReports } from "../data/sampleData.js"
+import { user } from "../session.js"
 
 const MIN_DESCRIPTION = 50
 
@@ -52,7 +53,7 @@ const withdraw = function (id) {
 
 <template>
   <h1 class="text-2xl font-bold">Rapoartele mele</h1>
-  <p class="mt-1 text-sm text-gray-600">Membru: Ana (exemplu)</p>
+  <p class="mt-1 text-sm text-muted">Cont: {{ user?.name }} (exemplu)</p>
 
   <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
     <form novalidate class="space-y-4" aria-labelledby="form-title" @submit.prevent="send">
@@ -70,7 +71,7 @@ const withdraw = function (id) {
           :error="errors.hash"
           @update="hash = $event"
         />
-        <p class="mt-1 text-sm text-gray-700">
+        <p class="mt-1 text-sm text-muted">
           <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
           O cheie privată arată la fel ca un hash. Copiază hash-ul doar din Etherscan.
         </p>
@@ -82,7 +83,7 @@ const withdraw = function (id) {
         @update="website = $event"
       />
       <div>
-        <label for="description" class="block text-sm font-medium text-gray-700">Ce s-a întâmplat</label>
+        <label for="description" class="block text-sm font-medium text-muted">Ce s-a întâmplat</label>
         <textarea
           id="description"
           v-model="description"
@@ -90,16 +91,16 @@ const withdraw = function (id) {
           :aria-invalid="errors.description ? 'true' : 'false'"
           aria-describedby="description-count description-error"
           class="mt-1 w-full rounded-md border px-3 py-2 text-sm"
-          :class="errors.description ? 'border-red-600' : 'border-gray-400'"
+          :class="errors.description ? 'border-gb-red' : 'border-gb-gray'"
         ></textarea>
-        <p id="description-count" class="text-sm text-gray-600">
+        <p id="description-count" class="text-sm text-muted">
           {{ description.trim().length }} / {{ MIN_DESCRIPTION }} caractere minim
         </p>
-        <p v-if="errors.description" id="description-error" class="mt-1 text-sm text-red-700">
+        <p v-if="errors.description" id="description-error" class="mt-1 text-sm text-gb-red">
           <i class="bi bi-exclamation-circle" aria-hidden="true"></i> {{ errors.description }}
         </p>
       </div>
-      <button type="submit" class="rounded-md bg-brand px-5 py-2 font-semibold text-white">Trimite raportul</button>
+      <button type="submit" class="rounded-md bg-brand px-5 py-2 font-semibold text-ground">Trimite raportul</button>
     </form>
 
     <section aria-labelledby="list-title">
@@ -113,7 +114,7 @@ const withdraw = function (id) {
           @choose="withdraw"
         />
       </ul>
-      <p v-else class="mt-2 rounded-md border border-gray-300 bg-gray-50 p-4">Nu ai trimis niciun raport.</p>
+      <p v-else class="mt-2 rounded-md border border-line bg-surface p-4">Nu ai trimis niciun raport.</p>
     </section>
   </div>
 </template>

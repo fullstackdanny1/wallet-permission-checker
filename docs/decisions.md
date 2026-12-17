@@ -15,6 +15,23 @@ Rejected: the alternatives considered and why they lost.
 
 ## Entries
 
+## 2026-12-17: Dark Gruvbox theme with a #689d6a accent
+Decision: the whole interface uses the Gruvbox dark hard palette, defined
+once in src/style.css, with the faded aqua #689d6a as the main accent.
+Why: the owner's choice of look. Buttons in the accent color use dark text,
+because white on #689d6a is too faint to read (about 3:1).
+Rejected: the default blue light theme of the skeleton.
+
+## 2026-12-17: A demo sign-in page in Status 1
+Decision: screen 9 (/sign-in) is built early as a demo: an email from the
+sample accounts plus any password signs in; the role hides links and
+redirects /reports and /review to the sign-in page.
+Why: the owner wants the roles visible in the demo. It protects nothing:
+there is no server, the password is never checked, stored or sent, and a
+reload signs out. The page says not to use a real password.
+Rejected: a role picker without a password field (safer, but less like the
+real screen); leaving sign-in for Status 4 as the product spec planned.
+
 ## 2026-12-16: Separate build and deploy jobs in the Pages workflow
 Decision: the workflow has a build job that uploads the site and a deploy job
 that starts after it, plus a manual "Run workflow" trigger.

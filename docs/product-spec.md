@@ -407,17 +407,18 @@ A front end with sample data and no server. It reads nothing from the blockchain
 | Check a wallet | `docs/specs/check-wallet.md` | Form, `v-if` error, `v-for` over permissions and reasons |
 | My reports | `docs/specs/report-address.md` | Form with `v-model`, list with add and delete |
 | Review queue | `docs/specs/review-report.md` | Conditional actions, events, changing state |
+| Sign in (demo, screen 9 built early) | `docs/specs/sign-in.md` | Shared state, route guards, computed links |
 
 **Components** (the course asks for at least 5 of your own):
 
 | Component | Used in | Props | Emits |
 |---|---|---|---|
-| `FormField` | 1, 2 | `label`, `value`, `error` | `update` |
+| `FormField` | 1, 2, sign-in | `label`, `value`, `error`, `type` | `update` |
 | `LevelBadge` | 1: summary, cards and explanation | `level` | none |
 | `PermissionCard` | 1 | `permission` | `open` |
 | `ReportCard` | 2, 3 | `report`, `buttonText` | `choose` |
 | `CriterionCheck` | 3 | `criterion` | `toggle` |
-| `AppHeader` | All, from `App.vue` | `links` | none |
+| `AppHeader` | All, from `App.vue` | `links`, `user` | `sign-out` |
 
 Six components, one more than the course asks. The reasons are listed in the check screen itself.
 

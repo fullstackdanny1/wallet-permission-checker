@@ -10,7 +10,7 @@ A regional admin reads a report and validates or rejects it, following the two-p
 
 ## Out of scope
 
-- Sign-in and real access control. The screen shows a sample admin for Romania, and anyone can open it.
+- Real sign-in and access control. Only the demo admin opens the screen (docs/specs/sign-in.md); it shows the sample admin for Romania.
 - Reports sent on the "Rapoartele mele" screen. The queue has its own sample reports.
 - "Needs more information", appeals and the audit log.
 - Adding the address to the malicious list used by the check screen.

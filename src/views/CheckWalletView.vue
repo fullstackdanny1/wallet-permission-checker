@@ -86,22 +86,22 @@ const openPermission = function (id) {
       <button
         type="submit"
         :disabled="address.trim() === ''"
-        class="rounded-md bg-brand px-5 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 sm:mt-6"
+        class="rounded-md bg-brand px-5 py-2 font-semibold text-ground disabled:cursor-not-allowed disabled:bg-raised disabled:text-muted sm:mt-6"
       >
         Verifică
       </button>
     </div>
-    <p class="mt-2 text-sm text-gray-700">
+    <p class="mt-2 text-sm text-muted">
       <i class="bi bi-shield-lock" aria-hidden="true"></i>
       Nu îți cerem niciodată fraza de recuperare sau cheia privată.
     </p>
     <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
-      <span class="text-gray-600">Exemple:</span>
+      <span class="text-muted">Exemple:</span>
       <button
         v-for="wallet of wallets"
         :key="wallet.address"
         type="button"
-        class="rounded-md border border-gray-400 px-3 py-1 hover:bg-gray-100"
+        class="rounded-md border border-gb-gray px-3 py-1 hover:bg-raised"
         @click="fillSample(wallet)"
       >
         {{ wallet.name }}
@@ -109,7 +109,7 @@ const openPermission = function (id) {
     </div>
   </form>
 
-  <p v-if="message" class="mt-6 max-w-3xl rounded-md border border-gray-300 bg-gray-50 p-4" role="status">
+  <p v-if="message" class="mt-6 max-w-3xl rounded-md border border-line bg-surface p-4" role="status">
     <i class="bi bi-info-circle" aria-hidden="true"></i> {{ message }}
   </p>
 
@@ -141,14 +141,14 @@ const openPermission = function (id) {
         </ul>
       </div>
 
-      <article v-if="opened" class="space-y-4 rounded-lg border border-gray-300 bg-white p-5" aria-live="polite">
+      <article v-if="opened" class="space-y-4 rounded-lg border border-line bg-surface p-5" aria-live="polite">
         <LevelBadge :level="opened.level" />
         <h2 class="text-xl font-semibold">{{ opened.title }}</h2>
         <p>{{ opened.detail }}</p>
-        <p class="text-gray-700">{{ opened.levelText }}</p>
+        <p class="text-muted">{{ opened.levelText }}</p>
 
         <div>
-          <p class="text-sm text-gray-600">Adresa care poate cheltui tokenurile:</p>
+          <p class="text-sm text-muted">Adresa care poate cheltui tokenurile:</p>
           <p class="font-mono text-sm break-all">{{ opened.spender }}</p>
         </div>
 
@@ -173,7 +173,7 @@ const openPermission = function (id) {
           </ol>
         </div>
       </article>
-      <p v-else class="hidden rounded-lg border border-dashed border-gray-300 p-5 text-gray-600 lg:block">
+      <p v-else class="hidden rounded-lg border border-dashed border-line p-5 text-muted lg:block">
         Deschide o permisiune ca să vezi ce înseamnă și cum o anulezi.
       </p>
     </div>

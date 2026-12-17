@@ -14,7 +14,7 @@ A member reports an address that took tokens, with evidence, and sees the report
 - Checking the transaction on the blockchain, and screenshots. Both need a server.
 - Showing the new report in the review queue. That needs shared data (Status 2).
 - Changing any risk level: a pending report never does.
-- Sign-in. The screen shows a sample member.
+- Real sign-in. Only a signed-in demo member or admin opens the screen (docs/specs/sign-in.md).
 
 ## Behavior
 
